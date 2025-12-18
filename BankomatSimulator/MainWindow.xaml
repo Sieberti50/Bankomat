@@ -1,0 +1,38 @@
+﻿<Window x:Class="BankomatSimulator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Symulator Bankomatu" Height="400" Width="300">
+    <Grid>
+        <StackPanel x:Name="LoginPanel" Visibility="Visible" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Label Content="Wprowadź 6-cyfrowy PIN:"/>
+            <PasswordBox x:Name="PinBox" MaxLength="6" Width="200" Margin="0,10,0,10"/>
+            <Button Content="Zaloguj" Click="LoginButton_Click" Width="100"/>
+            <Label x:Name="ErrorLabel" Content="" Foreground="Red" Margin="0,10,0,0"/>
+        </StackPanel>
+
+        <StackPanel x:Name="MainPanel" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Label Content="Witaj w bankomacie!" FontWeight="Bold" Margin="0,0,0,20"/>
+            <Button Content="Sprawdź saldo" Click="CheckBalanceButton_Click" Width="200" Margin="0,5"/>
+            <Button Content="Wypłać pieniądze" Click="WithdrawButton_Click" Width="200" Margin="0,5"/>
+            <Button Content="Wpłać pieniądze" Click="DepositButton_Click" Width="200" Margin="0,5"/>
+            <Button Content="Wyloguj" Click="LogoutButton_Click" Width="200" Margin="0,5"/>
+            <Label x:Name="MessageLabel" Content="" Margin="0,20,0,0" HorizontalAlignment="Center"/>
+        </StackPanel>
+
+        <StackPanel x:Name="WithdrawPanel" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Label Content="Wprowadź kwotę do wypłaty:"/>
+            <TextBox x:Name="WithdrawAmountBox" Width="200" Margin="0,10,0,10"/>
+            <Button Content="Wypłać" Click="ConfirmWithdrawButton_Click" Width="100"/>
+            <Button Content="Anuluj" Click="CancelWithdrawButton_Click" Width="100" Margin="0,5"/>
+            <Label x:Name="WithdrawErrorLabel" Content="" Foreground="Red" Margin="0,10,0,0"/>
+        </StackPanel>
+
+        <StackPanel x:Name="DepositPanel" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Label Content="Wprowadź kwotę do wpłaty:"/>
+            <TextBox x:Name="DepositAmountBox" Width="200" Margin="0,10,0,10"/>
+            <Button Content="Wpłać" Click="ConfirmDepositButton_Click" Width="100"/>
+            <Button Content="Anuluj" Click="CancelDepositButton_Click" Width="100" Margin="0,5"/>
+            <Label x:Name="DepositErrorLabel" Content="" Foreground="Red" Margin="0,10,0,0"/>
+        </StackPanel>
+    </Grid>
+</Window>
